@@ -1,0 +1,25 @@
+name: Check source branch
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  check-source:
+    name: check-source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only allow dev -> main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REPO" != "$BASE_REPO" ] || [ "$HEAD_REF" != "dev" ]; then
+            echo "::error::Chỉ được merge PR từ nhánh dev của repo này vào main (hiện tại: $HEAD_REPO:$HEAD_REF)"
+            exit 1
+          fi
+          echo "PR từ $HEAD_REPO:$HEAD_REF hợp lệ"
