@@ -1,0 +1,147 @@
+spec:
+  inputs:
+    cache:
+      description: Use Maven and Docker layer cache
+      default: 'false'
+      options: ['false', 'true']
+    mode:
+      description: Run static-analysis after unit-test or alongside it
+      default: sequential
+      options: [sequential, parallel]
+---
+workflow:
+  name: ci-pipeline cache=$[[ inputs.cache ]] mode=$[[ inputs.mode ]] trigger=$CI_PIPELINE_SOURCE
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "api" && $CI_PIPELINE_SOURCE != "web"
+      when: never
+    - when: always
+
+variables:
+  CACHE_ENABLED: $[[ inputs.cache ]]
+  MODE: $[[ inputs.mode ]]
+  GIT_STRATEGY: clone
+  GIT_DEPTH: '1'
+  MAVEN_USER_HOME: $CI_PROJECT_DIR/.m2
+  MAVEN_ARGS: -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository
+
+stages:
+  - build
+  - unit-test
+  - static-analysis
+  - package
+  - docker-image
+  - deploy
+
+default:
+  image: petclinic/ci-toolbox:1
+  tags:
+    - petclinic-azure
+  timeout: 20 minutes
+
+.maven-false:
+  cache: []
+
+.maven-true:
+  cache:
+    key:
+      files:
+        - pom.xml
+        - .mvn/wrapper/maven-wrapper.properties
+      prefix: m2-$CI_JOB_NAME
+    paths:
+      - .m2/wrapper
+      - .m2/repository/[a-z]*
+    policy: pull-push
+
+.docker:
+  variables:
+    DOCKER_CONFIG: /tmp/docker
+    IMAGE_TAG: gl-$CI_PIPELINE_ID
+  before_script:
+    - printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+  after_script:
+    - docker logout
+
+build:
+  extends: .maven-$[[ inputs.cache ]]
+  stage: build
+  script:
+    - ./mvnw -B compile
+
+unit-test:
+  extends: .maven-$[[ inputs.cache ]]
+  stage: unit-test
+  needs:
+    - build
+  script:
+    - ./mvnw -B test
+  artifacts:
+    when: on_failure
+    paths:
+      - target/surefire-reports
+    expire_in: 7 days
+
+static-analysis:
+  extends: .maven-$[[ inputs.cache ]]
+  stage: static-analysis
+  needs:
+    - unit-test
+  rules:
+    - if: $MODE == "parallel"
+      needs:
+        - build
+    - when: on_success
+  script:
+    - ./mvnw -B compile checkstyle:check@code-style spotbugs:check
+  artifacts:
+    paths:
+      - target/checkstyle-result.xml
+      - target/spotbugsXml.xml
+    expire_in: 7 days
+
+package:
+  extends: .maven-$[[ inputs.cache ]]
+  stage: package
+  needs:
+    - job: unit-test
+      artifacts: false
+    - job: static-analysis
+      artifacts: false
+  script:
+    - ./mvnw -B package -DskipTests
+  artifacts:
+    paths:
+      - target/spring-petclinic-*.jar
+    expire_in: 7 days
+
+docker-image:
+  extends: .docker
+  stage: docker-image
+  needs:
+    - package
+  script:
+    - |
+      if [ "$CACHE_ENABLED" = "true" ]; then
+        docker build --tag "$DOCKERHUB_USERNAME/spring-petclinic:$IMAGE_TAG" .
+      else
+        bash infra/clean-docker.sh before-build
+        docker build --no-cache --pull --tag "$DOCKERHUB_USERNAME/spring-petclinic:$IMAGE_TAG" .
+      fi
+    - docker push "$DOCKERHUB_USERNAME/spring-petclinic:$IMAGE_TAG"
+
+deploy:
+  extends: .docker
+  stage: deploy
+  needs:
+    - docker-image
+  script:
+    - |
+      if [ "$CACHE_ENABLED" != "true" ]; then
+        bash infra/clean-docker.sh before-deploy
+      fi
+    - docker compose -f deploy/docker-compose.staging.yml pull
+    - docker compose -f deploy/docker-compose.staging.yml up -d
+    - >-
+      curl --fail --silent --show-error --max-time 5 --retry 60 --retry-delay 2 --retry-all-errors
+      http://127.0.0.1:8090/actuator/health
+      || { docker compose -f deploy/docker-compose.staging.yml logs; exit 1; }
