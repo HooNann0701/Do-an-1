@@ -33,11 +33,14 @@ env:
 jobs:
   build:
     name: build
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env:
       CACHE_SCOPE: build
     steps:
+      - &clean-workspace
+        name: Clean workspace
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -delete
       - &checkout
         name: Checkout
         uses: actions/checkout@v7.0.1
@@ -67,11 +70,12 @@ jobs:
   unit-test:
     name: unit-test
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env:
       CACHE_SCOPE: unit-test
     steps:
+      - *clean-workspace
       - *checkout
       - *setup-java
       - *maven-home
@@ -90,11 +94,12 @@ jobs:
     name: static-analysis
     needs: unit-test
     if: ${{ (inputs.mode || 'sequential') == 'sequential' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env: &static-analysis-env
       CACHE_SCOPE: static-analysis
     steps: &static-analysis-steps
+      - *clean-workspace
       - *checkout
       - *setup-java
       - *maven-home
@@ -115,7 +120,7 @@ jobs:
     name: static-analysis
     needs: build
     if: ${{ inputs.mode == 'parallel' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env: *static-analysis-env
     steps: *static-analysis-steps
@@ -124,11 +129,12 @@ jobs:
     name: package
     needs: [unit-test, static-analysis-sequential, static-analysis-parallel]
     if: ${{ !failure() && !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env:
       CACHE_SCOPE: package
     steps:
+      - *clean-workspace
       - *checkout
       - *setup-java
       - *maven-home
@@ -147,12 +153,13 @@ jobs:
     name: docker-image
     needs: package
     if: ${{ !failure() && !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       IMAGE_TAG: gh-${{ github.run_id }}
     steps:
+      - *clean-workspace
       - *checkout
       - name: Download jar
         uses: actions/download-artifact@v8.0.2
@@ -163,7 +170,13 @@ jobs:
         name: Log in to Docker Hub
         env:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        run: printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+        run: |
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker"
+          echo "DOCKER_CONFIG=$DOCKER_CONFIG" >> "$GITHUB_ENV"
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+      - name: Remove cached images and layers
+        if: ${{ env.CACHE_ENABLED != 'true' }}
+        run: bash infra/clean-docker.sh before-build
       - name: Build image
         run: |
           if [ "$CACHE_ENABLED" = "true" ]; then
@@ -173,19 +186,27 @@ jobs:
           fi
       - name: Push image
         run: docker push "$DOCKERHUB_USERNAME/spring-petclinic:$IMAGE_TAG"
+      - &docker-logout
+        name: Log out of Docker Hub
+        if: ${{ always() }}
+        run: docker logout
 
   deploy:
     name: deploy
     needs: docker-image
     if: ${{ !failure() && !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'petclinic-azure' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     env:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       IMAGE_TAG: gh-${{ github.run_id }}
     steps:
+      - *clean-workspace
       - *checkout
       - *docker-login
+      - name: Remove local images
+        if: ${{ env.CACHE_ENABLED != 'true' }}
+        run: bash infra/clean-docker.sh before-deploy
       - name: Pull image
         run: docker compose -f deploy/docker-compose.staging.yml pull
       - name: Start staging
@@ -195,3 +216,4 @@ jobs:
       - name: Show staging logs
         if: ${{ failure() }}
         run: docker compose -f deploy/docker-compose.staging.yml logs
+      - *docker-logout

@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:21.0.13.1_2-jre
 
 RUN groupadd --system petclinic && useradd --system --gid petclinic --no-create-home petclinic
 
