@@ -1,0 +1,76 @@
+jenkins:
+  systemMessage: Petclinic CI/CD benchmark
+  numExecutors: 0
+  mode: EXCLUSIVE
+  slaveAgentPort: -1
+  quietPeriod: 0
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${ADMIN_PASSWORD}
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: petclinic-azure
+        labelString: petclinic-azure
+        numExecutors: 2
+        mode: EXCLUSIVE
+        remoteFS: /home/jenkins/agent
+        launcher:
+          inbound:
+            webSocket: true
+        retentionStrategy: always
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              id: dockerhub
+              scope: GLOBAL
+              username: ${DOCKERHUB_USERNAME}
+              password: ${DOCKERHUB_TOKEN}
+
+unclassified:
+  location:
+    url: http://127.0.0.1:8080/
+
+jobs:
+  - script: |
+      pipelineJob('ci-pipeline') {
+        properties {
+          disableConcurrentBuilds()
+        }
+        parameters {
+          stringParam('GIT_REF', 'refs/heads/main', 'Full git ref to build, for example refs/tags/experiment-v1')
+          choiceParam('CACHE', ['false', 'true'], 'Use Maven and Docker layer cache')
+          choiceParam('MODE', ['sequential', 'parallel'], 'Run static-analysis after unit-test or alongside it')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/HooNann0701/Do-an-1.git')
+                  refspec('+^${GIT_REF}:refs/remotes/origin/selected')
+                }
+                branch('refs/remotes/origin/selected')
+                extensions {
+                  cloneOptions {
+                    shallow(true)
+                    depth(1)
+                    noTags(true)
+                    honorRefspec(true)
+                  }
+                }
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }
