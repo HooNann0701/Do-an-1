@@ -1,0 +1,495 @@
+{
+ "run": {
+  "id": 51378130028,
+  "display_title": "ci-pipeline cache=false mode=sequential trigger=workflow_dispatch",
+  "head_branch": "experiment-v1",
+  "head_sha": "69f801ce3feb3b2ef02c05e61ff154e1bb82199a",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-23T16:10:59Z",
+  "run_started_at": "2026-12-23T16:10:59Z",
+  "updated_at": "2026-12-23T16:18:01Z"
+ },
+ "jobs": [
+  {
+   "id": 158740476189,
+   "name": "build",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-23T16:11:01Z",
+   "started_at": "2026-12-23T16:11:03Z",
+   "completed_at": "2026-12-23T16:11:49Z",
+   "runner_name": "petclinic-azure-1",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:04Z",
+     "completed_at": "2026-12-23T16:11:08Z"
+    },
+    {
+     "name": "Clean workspace",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:08Z",
+     "completed_at": "2026-12-23T16:11:08Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:08Z",
+     "completed_at": "2026-12-23T16:11:10Z"
+    },
+    {
+     "name": "Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:10Z",
+     "completed_at": "2026-12-23T16:11:10Z"
+    },
+    {
+     "name": "Prepare Maven home",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:10Z",
+     "completed_at": "2026-12-23T16:11:10Z"
+    },
+    {
+     "name": "Restore Maven cache",
+     "conclusion": "skipped",
+     "started_at": "2026-12-23T16:11:10Z",
+     "completed_at": "2026-12-23T16:11:10Z"
+    },
+    {
+     "name": "Compile",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:10Z",
+     "completed_at": "2026-12-23T16:11:43Z"
+    },
+    {
+     "name": "Post Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:43Z",
+     "completed_at": "2026-12-23T16:11:43Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:43Z",
+     "completed_at": "2026-12-23T16:11:43Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:43Z",
+     "completed_at": "2026-12-23T16:11:43Z"
+    }
+   ]
+  },
+  {
+   "id": 158741092203,
+   "name": "unit-test",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-23T16:11:50Z",
+   "started_at": "2026-12-23T16:11:52Z",
+   "completed_at": "2026-12-23T16:13:18Z",
+   "runner_name": "petclinic-azure-1",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:53Z",
+     "completed_at": "2026-12-23T16:11:58Z"
+    },
+    {
+     "name": "Clean workspace",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:58Z",
+     "completed_at": "2026-12-23T16:11:58Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:11:58Z",
+     "completed_at": "2026-12-23T16:12:00Z"
+    },
+    {
+     "name": "Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:12:00Z",
+     "completed_at": "2026-12-23T16:12:00Z"
+    },
+    {
+     "name": "Prepare Maven home",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:12:00Z",
+     "completed_at": "2026-12-23T16:12:00Z"
+    },
+    {
+     "name": "Restore Maven cache",
+     "conclusion": "skipped",
+     "started_at": "2026-12-23T16:12:00Z",
+     "completed_at": "2026-12-23T16:12:00Z"
+    },
+    {
+     "name": "Run tests",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:12:00Z",
+     "completed_at": "2026-12-23T16:13:12Z"
+    },
+    {
+     "name": "Upload test reports",
+     "conclusion": "skipped",
+     "started_at": "2026-12-23T16:13:12Z",
+     "completed_at": "2026-12-23T16:13:12Z"
+    },
+    {
+     "name": "Post Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:12Z",
+     "completed_at": "2026-12-23T16:13:12Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:12Z",
+     "completed_at": "2026-12-23T16:13:12Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:12Z",
+     "completed_at": "2026-12-23T16:13:12Z"
+    }
+   ]
+  },
+  {
+   "id": 158741095242,
+   "name": "static-analysis",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-23T16:11:50Z",
+   "started_at": "2026-12-23T16:11:50Z",
+   "completed_at": "2026-12-23T16:11:49Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 158742213309,
+   "name": "static-analysis",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-23T16:13:18Z",
+   "started_at": "2026-12-23T16:13:20Z",
+   "completed_at": "2026-12-23T16:14:21Z",
+   "runner_name": "petclinic-azure-1",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:22Z",
+     "completed_at": "2026-12-23T16:13:25Z"
+    },
+    {
+     "name": "Clean workspace",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:25Z",
+     "completed_at": "2026-12-23T16:13:25Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:25Z",
+     "completed_at": "2026-12-23T16:13:27Z"
+    },
+    {
+     "name": "Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:27Z",
+     "completed_at": "2026-12-23T16:13:27Z"
+    },
+    {
+     "name": "Prepare Maven home",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:27Z",
+     "completed_at": "2026-12-23T16:13:27Z"
+    },
+    {
+     "name": "Restore Maven cache",
+     "conclusion": "skipped",
+     "started_at": "2026-12-23T16:13:27Z",
+     "completed_at": "2026-12-23T16:13:27Z"
+    },
+    {
+     "name": "Run Checkstyle and SpotBugs",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:13:27Z",
+     "completed_at": "2026-12-23T16:14:13Z"
+    },
+    {
+     "name": "Upload static analysis reports",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:13Z",
+     "completed_at": "2026-12-23T16:14:16Z"
+    },
+    {
+     "name": "Post Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:16Z",
+     "completed_at": "2026-12-23T16:14:16Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:16Z",
+     "completed_at": "2026-12-23T16:14:16Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:16Z",
+     "completed_at": "2026-12-23T16:14:16Z"
+    }
+   ]
+  },
+  {
+   "id": 158743018509,
+   "name": "package",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-23T16:14:21Z",
+   "started_at": "2026-12-23T16:14:24Z",
+   "completed_at": "2026-12-23T16:15:16Z",
+   "runner_name": "petclinic-azure-1",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:25Z",
+     "completed_at": "2026-12-23T16:14:29Z"
+    },
+    {
+     "name": "Clean workspace",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:29Z",
+     "completed_at": "2026-12-23T16:14:29Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:29Z",
+     "completed_at": "2026-12-23T16:14:30Z"
+    },
+    {
+     "name": "Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:30Z",
+     "completed_at": "2026-12-23T16:14:30Z"
+    },
+    {
+     "name": "Prepare Maven home",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:30Z",
+     "completed_at": "2026-12-23T16:14:30Z"
+    },
+    {
+     "name": "Restore Maven cache",
+     "conclusion": "skipped",
+     "started_at": "2026-12-23T16:14:30Z",
+     "completed_at": "2026-12-23T16:14:30Z"
+    },
+    {
+     "name": "Package jar",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:14:30Z",
+     "completed_at": "2026-12-23T16:15:05Z"
+    },
+    {
+     "name": "Upload jar",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:15:05Z",
+     "completed_at": "2026-12-23T16:15:11Z"
+    },
+    {
+     "name": "Post Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:15:11Z",
+     "completed_at": "2026-12-23T16:15:11Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:15:11Z",
+     "completed_at": "2026-12-23T16:15:11Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:15:11Z",
+     "completed_at": "2026-12-23T16:15:11Z"
+    }
+   ]
+  },
+  {
+   "id": 158743710693,
+   "name": "docker-image",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-23T16:15:16Z",
+   "started_at": "2026-12-23T16:16:24Z",
+   "completed_at": "2026-12-23T16:17:21Z",
+   "runner_name": "petclinic-azure-1",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:25Z",
+     "completed_at": "2026-12-23T16:16:27Z"
+    },
+    {
+     "name": "Clean workspace",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:27Z",
+     "completed_at": "2026-12-23T16:16:27Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:27Z",
+     "completed_at": "2026-12-23T16:16:29Z"
+    },
+    {
+     "name": "Download jar",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:29Z",
+     "completed_at": "2026-12-23T16:16:39Z"
+    },
+    {
+     "name": "Log in to Docker Hub",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:39Z",
+     "completed_at": "2026-12-23T16:16:40Z"
+    },
+    {
+     "name": "Remove cached images and layers",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:40Z",
+     "completed_at": "2026-12-23T16:16:45Z"
+    },
+    {
+     "name": "Build image",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:16:45Z",
+     "completed_at": "2026-12-23T16:17:07Z"
+    },
+    {
+     "name": "Push image",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:07Z",
+     "completed_at": "2026-12-23T16:17:16Z"
+    },
+    {
+     "name": "Log out of Docker Hub",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:16Z",
+     "completed_at": "2026-12-23T16:17:16Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:17Z",
+     "completed_at": "2026-12-23T16:17:17Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:17Z",
+     "completed_at": "2026-12-23T16:17:17Z"
+    }
+   ]
+  },
+  {
+   "id": 158745305549,
+   "name": "deploy",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-23T16:17:21Z",
+   "started_at": "2026-12-23T16:17:24Z",
+   "completed_at": "2026-12-23T16:18:00Z",
+   "runner_name": "petclinic-azure-1",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:25Z",
+     "completed_at": "2026-12-23T16:17:26Z"
+    },
+    {
+     "name": "Clean workspace",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:26Z",
+     "completed_at": "2026-12-23T16:17:26Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:26Z",
+     "completed_at": "2026-12-23T16:17:28Z"
+    },
+    {
+     "name": "Log in to Docker Hub",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:28Z",
+     "completed_at": "2026-12-23T16:17:29Z"
+    },
+    {
+     "name": "Remove local images",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:29Z",
+     "completed_at": "2026-12-23T16:17:30Z"
+    },
+    {
+     "name": "Pull image",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:30Z",
+     "completed_at": "2026-12-23T16:17:38Z"
+    },
+    {
+     "name": "Start staging",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:38Z",
+     "completed_at": "2026-12-23T16:17:44Z"
+    },
+    {
+     "name": "Check health",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:44Z",
+     "completed_at": "2026-12-23T16:17:56Z"
+    },
+    {
+     "name": "Show staging logs",
+     "conclusion": "skipped",
+     "started_at": "2026-12-23T16:17:56Z",
+     "completed_at": "2026-12-23T16:17:56Z"
+    },
+    {
+     "name": "Log out of Docker Hub",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:56Z",
+     "completed_at": "2026-12-23T16:17:56Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:56Z",
+     "completed_at": "2026-12-23T16:17:56Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-23T16:17:56Z",
+     "completed_at": "2026-12-23T16:17:56Z"
+    }
+   ]
+  }
+ ],
+ "logs": {}
+}

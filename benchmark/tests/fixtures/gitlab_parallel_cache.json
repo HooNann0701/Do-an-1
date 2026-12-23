@@ -1,0 +1,102 @@
+{
+ "run": {
+  "id": 3239486682,
+  "sha": "449afce3c15520693afebb9d82d826b3f79afd0b",
+  "ref": "gitlabJenkinsPipeline",
+  "status": "success",
+  "created_at": "2026-12-23T15:05:44.164Z",
+  "started_at": "2026-12-23T15:05:48.127Z",
+  "finished_at": "2026-12-23T15:10:24.687Z",
+  "duration": 265,
+  "queued_duration": 3,
+  "name": "ci-pipeline cache=true mode=parallel trigger=api"
+ },
+ "jobs": [
+  {
+   "id": 19260783021,
+   "name": "deploy",
+   "status": "success",
+   "created_at": "2026-12-23T15:05:44.241Z",
+   "started_at": "2026-12-23T15:09:57.431Z",
+   "finished_at": "2026-12-23T15:10:22.644Z",
+   "duration": 25.212559,
+   "queued_duration": 1.27578,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19260783020,
+   "name": "docker-image",
+   "status": "success",
+   "created_at": "2026-12-23T15:05:44.241Z",
+   "started_at": "2026-12-23T15:09:13.075Z",
+   "finished_at": "2026-12-23T15:09:54.616Z",
+   "duration": 41.540636,
+   "queued_duration": 0.822098,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19260783019,
+   "name": "package",
+   "status": "success",
+   "created_at": "2026-12-23T15:05:44.241Z",
+   "started_at": "2026-12-23T15:08:26.207Z",
+   "finished_at": "2026-12-23T15:09:10.760Z",
+   "duration": 44.553056,
+   "queued_duration": 0.641368,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19260783018,
+   "name": "static-analysis",
+   "status": "success",
+   "created_at": "2026-12-23T15:05:44.241Z",
+   "started_at": "2026-12-23T15:06:26.733Z",
+   "finished_at": "2026-12-23T15:08:02.094Z",
+   "duration": 95.361495,
+   "queued_duration": 2.171114,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19260783017,
+   "name": "unit-test",
+   "status": "success",
+   "created_at": "2026-12-23T15:05:44.241Z",
+   "started_at": "2026-12-23T15:06:25.083Z",
+   "finished_at": "2026-12-23T15:08:24.078Z",
+   "duration": 118.995058,
+   "queued_duration": 0.606483,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19260783016,
+   "name": "build",
+   "status": "success",
+   "created_at": "2026-12-23T15:05:44.241Z",
+   "started_at": "2026-12-23T15:05:47.963Z",
+   "finished_at": "2026-12-23T15:06:22.823Z",
+   "duration": 34.859811,
+   "queued_duration": 3.41879,
+   "runner": {
+    "description": ""
+   }
+  }
+ ],
+ "logs": {
+  "deploy": "2026-12-23T15:09:58.637491Z 00O section_start:1798038598:prepare_executor\n2026-12-23T15:09:59.565723Z 00O section_end:1798038599:prepare_executor\n2026-12-23T15:09:59.565966Z 00O+section_start:1798038599:prepare_script\n2026-12-23T15:10:00.228918Z 00O section_end:1798038600:prepare_script\n2026-12-23T15:10:00.229546Z 00O+section_start:1798038600:get_sources\n2026-12-23T15:10:03.176318Z 00O section_end:1798038603:get_sources\n2026-12-23T15:10:03.177686Z 00O+section_start:1798038603:step_script\n2026-12-23T15:10:20.177864Z 00O section_end:1798038620:step_script\n2026-12-23T15:10:20.178415Z 00O+section_start:1798038620:after_script\n2026-12-23T15:10:20.525600Z 00O section_end:1798038620:after_script\n2026-12-23T15:10:20.526844Z 00O+section_start:1798038620:cleanup_file_variables\n2026-12-23T15:10:20.879754Z 00O section_end:1798038620:cleanup_file_variables\n",
+  "docker-image": "2026-12-23T15:09:13.684311Z 00O section_start:1798038553:prepare_executor\n2026-12-23T15:09:14.576523Z 00O section_end:1798038554:prepare_executor\n2026-12-23T15:09:14.576753Z 00O+section_start:1798038554:prepare_script\n2026-12-23T15:09:15.137989Z 00O section_end:1798038555:prepare_script\n2026-12-23T15:09:15.138673Z 00O+section_start:1798038555:get_sources\n2026-12-23T15:09:17.030814Z 00O section_end:1798038557:get_sources\n2026-12-23T15:09:17.031816Z 00O+section_start:1798038557:download_artifacts\n2026-12-23T15:09:24.771994Z 00O section_end:1798038564:download_artifacts\n2026-12-23T15:09:24.772503Z 00O+section_start:1798038564:step_script\n2026-12-23T15:09:53.334709Z 00O section_end:1798038593:step_script\n2026-12-23T15:09:53.335199Z 00O+section_start:1798038593:after_script\n2026-12-23T15:09:53.691040Z 00O section_end:1798038593:after_script\n2026-12-23T15:09:53.692219Z 00O+section_start:1798038593:cleanup_file_variables\n2026-12-23T15:09:54.023221Z 00O section_end:1798038594:cleanup_file_variables\n",
+  "package": "2026-12-23T15:08:27.312478Z 00O section_start:1798038507:prepare_executor\n2026-12-23T15:08:28.242598Z 00O section_end:1798038508:prepare_executor\n2026-12-23T15:08:28.242883Z 00O+section_start:1798038508:prepare_script\n2026-12-23T15:08:28.884912Z 00O section_end:1798038508:prepare_script\n2026-12-23T15:08:28.885545Z 00O+section_start:1798038508:get_sources\n2026-12-23T15:08:31.230123Z 00O section_end:1798038511:get_sources\n2026-12-23T15:08:31.230773Z 00O+section_start:1798038511:restore_cache\n2026-12-23T15:08:35.763634Z 00O section_end:1798038515:restore_cache\n2026-12-23T15:08:35.764741Z 00O+section_start:1798038515:step_script\n2026-12-23T15:09:04.029641Z 00O section_end:1798038544:step_script\n2026-12-23T15:09:04.030329Z 00O+section_start:1798038544:archive_cache\n2026-12-23T15:09:04.586397Z 00O section_end:1798038544:archive_cache\n2026-12-23T15:09:04.586851Z 00O+section_start:1798038544:upload_artifacts_on_success\n2026-12-23T15:09:09.182467Z 00O section_end:1798038549:upload_artifacts_on_success\n2026-12-23T15:09:09.182880Z 00O+section_start:1798038549:cleanup_file_variables\n2026-12-23T15:09:09.562724Z 00O section_end:1798038549:cleanup_file_variables\n",
+  "static-analysis": "2026-12-23T15:06:27.851139Z 00O section_start:1798038387:prepare_executor\n2026-12-23T15:06:29.008619Z 00O section_end:1798038389:prepare_executor\n2026-12-23T15:06:29.008860Z 00O+section_start:1798038389:prepare_script\n2026-12-23T15:06:29.640536Z 00O section_end:1798038389:prepare_script\n2026-12-23T15:06:29.641124Z 00O+section_start:1798038389:get_sources\n2026-12-23T15:06:35.175856Z 00O section_end:1798038395:get_sources\n2026-12-23T15:06:35.176627Z 00O+section_start:1798038395:restore_cache\n2026-12-23T15:06:41.923526Z 00O section_end:1798038401:restore_cache\n2026-12-23T15:06:41.924276Z 00O+section_start:1798038401:step_script\n2026-12-23T15:07:56.835726Z 00O section_end:1798038476:step_script\n2026-12-23T15:07:56.836569Z 00O+section_start:1798038476:archive_cache\n2026-12-23T15:07:57.928877Z 00O section_end:1798038477:archive_cache\n2026-12-23T15:07:57.929558Z 00O+section_start:1798038477:upload_artifacts_on_success\n2026-12-23T15:08:00.242280Z 00O section_end:1798038480:upload_artifacts_on_success\n2026-12-23T15:08:00.242867Z 00O+section_start:1798038480:cleanup_file_variables\n2026-12-23T15:08:00.831921Z 00O section_end:1798038480:cleanup_file_variables\n",
+  "unit-test": "2026-12-23T15:06:26.543720Z 00O section_start:1798038386:prepare_executor\n2026-12-23T15:06:27.418231Z 00O section_end:1798038387:prepare_executor\n2026-12-23T15:06:27.418478Z 00O+section_start:1798038387:prepare_script\n2026-12-23T15:06:28.181789Z 00O section_end:1798038388:prepare_script\n2026-12-23T15:06:28.182479Z 00O+section_start:1798038388:get_sources\n2026-12-23T15:06:30.422012Z 00O section_end:1798038390:get_sources\n2026-12-23T15:06:30.422563Z 00O+section_start:1798038390:restore_cache\n2026-12-23T15:06:35.179857Z 00O section_end:1798038395:restore_cache\n2026-12-23T15:06:35.181008Z 00O+section_start:1798038395:step_script\n2026-12-23T15:08:21.860990Z 00O section_end:1798038501:step_script\n2026-12-23T15:08:21.861699Z 00O+section_start:1798038501:archive_cache\n2026-12-23T15:08:22.387078Z 00O section_end:1798038502:archive_cache\n2026-12-23T15:08:22.387879Z 00O+section_start:1798038502:cleanup_file_variables\n2026-12-23T15:08:22.725411Z 00O section_end:1798038502:cleanup_file_variables\n",
+  "build": "2026-12-23T15:05:49.254711Z 00O section_start:1798038349:prepare_executor\n2026-12-23T15:05:50.160828Z 00O section_end:1798038350:prepare_executor\n2026-12-23T15:05:50.161064Z 00O+section_start:1798038350:prepare_script\n2026-12-23T15:05:50.694865Z 00O section_end:1798038350:prepare_script\n2026-12-23T15:05:50.695559Z 00O+section_start:1798038350:get_sources\n2026-12-23T15:05:52.620084Z 00O section_end:1798038352:get_sources\n2026-12-23T15:05:52.620625Z 00O+section_start:1798038352:restore_cache\n2026-12-23T15:05:56.980496Z 00O section_end:1798038356:restore_cache\n2026-12-23T15:05:56.981466Z 00O+section_start:1798038356:step_script\n2026-12-23T15:06:20.734468Z 00O section_end:1798038380:step_script\n2026-12-23T15:06:20.735382Z 00O+section_start:1798038380:archive_cache\n2026-12-23T15:06:21.277643Z 00O section_end:1798038381:archive_cache\n2026-12-23T15:06:21.279552Z 00O+section_start:1798038381:cleanup_file_variables\n2026-12-23T15:06:21.659648Z 00O section_end:1798038381:cleanup_file_variables\n"
+ }
+}
