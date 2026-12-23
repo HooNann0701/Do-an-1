@@ -1,0 +1,30 @@
+name: github-runner
+
+x-runner: &runner
+  image: petclinic/github-runner:1
+  network_mode: host
+  init: true
+  restart: unless-stopped
+
+services:
+  runner-1:
+    <<: *runner
+    environment: &runner-environment
+      REPO_URL: ${REPO_URL:?REPO_URL is required}
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?RUNNER_TOKEN is required}
+      RUNNER_NAME: petclinic-azure-1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - work-1:/runner/_work
+  runner-2:
+    <<: *runner
+    environment:
+      <<: *runner-environment
+      RUNNER_NAME: petclinic-azure-2
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - work-2:/runner/_work
+
+volumes:
+  work-1:
+  work-2:
