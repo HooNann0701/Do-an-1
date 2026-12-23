@@ -1,0 +1,20 @@
+concurrent = 2
+check_interval = 0
+shutdown_timeout = 0
+
+[session_server]
+  session_timeout = 1800
+
+[[runners]]
+  name = "petclinic-azure"
+  url = "https://gitlab.com"
+  token = "@RUNNER_TOKEN@"
+  executor = "docker"
+  limit = 2
+  request_concurrency = 2
+  [runners.docker]
+    image = "petclinic/ci-toolbox:1"
+    pull_policy = ["if-not-present"]
+    network_mode = "host"
+    privileged = false
+    volumes = ["/var/run/docker.sock:/var/run/docker.sock", "/opt/petclinic/gitlab-cache:/cache"]

@@ -1,0 +1,37 @@
+name: jenkins
+
+services:
+  controller:
+    image: petclinic/jenkins-controller:1
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      JENKINS_OPTS: --httpListenAddress=127.0.0.1 --httpPort=8080
+    volumes:
+      - jenkins-home:/var/jenkins_home
+    secrets: &secrets
+      - ADMIN_PASSWORD
+      - DOCKERHUB_USERNAME
+      - DOCKERHUB_TOKEN
+  agent:
+    image: petclinic/jenkins-agent:1
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - agent-home:/home/jenkins
+    secrets:
+      - ADMIN_PASSWORD
+
+volumes:
+  jenkins-home:
+  agent-home:
+
+secrets:
+  ADMIN_PASSWORD:
+    file: /opt/petclinic/jenkins/ADMIN_PASSWORD
+  DOCKERHUB_USERNAME:
+    file: /opt/petclinic/jenkins/DOCKERHUB_USERNAME
+  DOCKERHUB_TOKEN:
+    file: /opt/petclinic/jenkins/DOCKERHUB_TOKEN

@@ -1,0 +1,10 @@
+name: gitlab-runner
+
+services:
+  runner:
+    image: gitlab/gitlab-runner:v19.7.0
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/petclinic/gitlab:/etc/gitlab-runner

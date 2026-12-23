@@ -1,0 +1,43 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+  - ca-certificates
+  - curl
+  - fio
+  - git
+  - jq
+  - sysbench
+  - sysstat
+write_files:
+  - path: /etc/docker/daemon.json
+    content: |
+      {
+        "log-driver": "local"
+      }
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "0";
+      APT::Periodic::Unattended-Upgrade "0";
+  - path: /opt/petclinic/install-docker.sh
+    permissions: '0755'
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      install -m 0755 -d /etc/apt/keyrings
+      curl --fail --silent --show-error --location --retry 5 https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+      echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list
+      apt-get update
+      DEBIAN_FRONTEND=noninteractive apt-get install -y \
+        docker-ce=5:29.9.3-1~ubuntu.24.04~noble \
+        docker-ce-cli=5:29.9.3-1~ubuntu.24.04~noble \
+        containerd.io=2.4.3-1~ubuntu.24.04~noble \
+        docker-buildx-plugin=0.39.1-1~ubuntu.24.04~noble \
+        docker-compose-plugin=5.8.1-1~ubuntu.24.04~noble
+      apt-mark hold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+      usermod --append --groups docker azureuser
+runcmd:
+  - systemctl disable --now unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer man-db.timer motd-news.timer fwupd-refresh.timer update-notifier-download.timer update-notifier-motd.timer
+  - snap set system refresh.hold=forever
+  - /opt/petclinic/install-docker.sh
+  - chown azureuser:azureuser /opt/petclinic
