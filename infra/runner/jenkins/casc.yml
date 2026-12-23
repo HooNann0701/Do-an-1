@@ -3,6 +3,7 @@ jenkins:
   numExecutors: 0
   mode: EXCLUSIVE
   slaveAgentPort: -1
+  quietPeriod: 0
   securityRealm:
     local:
       allowsSignup: false
