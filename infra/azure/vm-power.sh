@@ -10,7 +10,7 @@ Usage: vm-power.sh <command> [vm...]
   status              show power state, size and IP
   start [vm...]       start the VMs
   stop [vm...]        deallocate the VMs so compute is no longer billed
-  update-ip           allow SSH from the current public IP
+  update-ip           allow SSH only from the current public IP addresses
   ssh <vm> [args...]  open an SSH session or run a command
   delete <vm...>      delete the named VMs and their OS disks
 TEXT
@@ -57,10 +57,11 @@ case "$command" in
     show_status
     ;;
   update-ip)
-    my_ip=$(current_ip)
+    ip_list=$(current_ip_prefixes)
+    mapfile -t my_ip_prefixes <<<"$ip_list"
     az network nsg rule update --resource-group "$RESOURCE_GROUP" --nsg-name "$NSG_NAME" --name "$SSH_RULE_NAME" \
-      --source-address-prefixes "$my_ip/32" --output none
-    echo "SSH rule updated"
+      --source-address-prefixes "${my_ip_prefixes[@]}" --output none
+    echo "SSH rule updated: ${#my_ip_prefixes[@]} address(es)"
     ;;
   ssh)
     [ "$#" -gt 0 ] || fail "missing VM name"

@@ -14,14 +14,15 @@ for name in "${targets[@]}"; do
   vm_size "$name" >/dev/null
 done
 
-my_ip=$(current_ip)
+ip_list=$(current_ip_prefixes)
+mapfile -t my_ip_prefixes <<<"$ip_list"
 
 create_network() {
   az group create --name "$RESOURCE_GROUP" --location "$LOCATION" --output none
   az network nsg create --resource-group "$RESOURCE_GROUP" --name "$NSG_NAME" --location "$LOCATION" --output none
   az network nsg rule create --resource-group "$RESOURCE_GROUP" --nsg-name "$NSG_NAME" --name "$SSH_RULE_NAME" \
     --priority 100 --direction Inbound --access Allow --protocol Tcp \
-    --source-address-prefixes "$my_ip/32" --source-port-ranges '*' \
+    --source-address-prefixes "${my_ip_prefixes[@]}" --source-port-ranges '*' \
     --destination-address-prefixes '*' --destination-port-ranges 22 --output none
   if ! az network vnet show --resource-group "$RESOURCE_GROUP" --name "$VNET_NAME" --output none 2>/dev/null; then
     az network vnet create --resource-group "$RESOURCE_GROUP" --name "$VNET_NAME" --location "$LOCATION" \
