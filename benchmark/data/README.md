@@ -18,6 +18,30 @@ Quy ước chung:
   Jenkins trả tới mili giây.
 - File chỉ được ghi thêm, không sửa tay. Lần chạy hỏng vẫn được giữ lại.
 
+## Quá trình thu thập
+
+Chạy từ 01:24 ngày 24/12/2026 tới 06:43 ngày 25/12/2026 (giờ Việt Nam). Mỗi nền tảng có 85 lần chạy thành công: 1 lần bỏ đi và 4 cấu hình,
+mỗi cấu hình 1 lần warm-up và 20 lần tính vào kết quả.
+
+| | GitHub Actions | GitLab CI | Jenkins |
+|---|---|---|---|
+| Số dòng trong `runs_<platform>.csv` | 90 | 88 | 89 |
+| Lần chạy hỏng, đã chạy lại | 5 | 3 | 4 |
+
+Trong 12 lần chạy hỏng, 10 lần do Maven Central tạm chặn ba máy vì tải quá nhiều (03:14 tới 03:50 ngày 24/12), 1 lần do máy chủ GitLab lỗi,
+1 lần do một test của ứng dụng đỏ ngẫu nhiên.
+
+Những điểm cần xét khi phân tích:
+
+- **Thứ tự:** giai đoạn `1` tới lúc bị chặn, rồi `2b`, rồi phần còn lại của `1` (GitHub và GitLab, `run_index` 17 tới 21), cuối cùng là `2a`.
+  Jenkins đã bắt đầu `2a` ngay trước lúc bị chặn nhưng cả 4 lần đều hỏng, nên các lần thành công của `2a` đều nằm ở cuối.
+- **Nhịp chạy:** trước khi bị chặn và trong giai đoạn `2b`, lần chạy sau bắt đầu ngay sau lần trước khoảng 15 giây. Từ 09:32 ngày 24/12, các lần chạy
+  không cache bắt đầu cách nhau 55 phút. Từ 00:20 ngày 25/12, GitHub (`2a` từ `run_index` 13) và GitLab (`2a` từ `run_index` 12) rút còn khoảng
+  41 phút.
+- **`vm_equivalence.csv`** giữ mọi lần đo, kể cả những lần chưa đạt; lần áp dụng cho thực nghiệm là `run_id` mới nhất.
+- **`cache_miss`:** 10 lần chạy của GitHub và 1 lần của GitLab ở giai đoạn `2b` phải tải lại vài tệp danh mục của Maven. Nên báo kết quả cả khi có
+  và khi không có các lần này.
+
 ## `runs_<platform>.csv`
 
 | Cột | Ý nghĩa |
