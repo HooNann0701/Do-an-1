@@ -47,6 +47,7 @@ Xem bằng dashboard (chỉ mở trên máy đang chạy):
 | `sensitivity.csv` | Ba bảng so sánh trên được tính lại theo cách chọn dữ liệu khác, để xem kết luận có đổi không |
 | `pace_checks.csv` | So các lần chạy trước và sau khi đổi nhịp chạy |
 | `overhead.csv` | Thời gian chờ, khởi tạo môi trường, lấy mã nguồn, khôi phục và lưu cache, cộng cả pipeline |
+| `breakdown.csv` | Tổng thời gian ở kiểu tuần tự, chia thành phần điều phối của nền tảng và phần việc |
 | `timeline.csv` | Lúc bắt đầu, lúc kết thúc của từng bước tính từ khi tạo pipeline và thời lượng của bước, trung vị |
 | `resources.csv` | CPU, RAM khi rảnh và khi chạy; số phút máy mỗi lần chạy |
 | `failures.csv` | Danh sách lần chạy hỏng |
@@ -75,6 +76,36 @@ lớn; độ lớn thay đổi bao nhiêu xem ở `difference_change_seconds`.
 | `without_missed_overlap` | Bỏ hai lần song song của GitHub mà `unit-test` phải chờ khoảng 67 giây nên hai bước không chạy cùng lúc |
 | `fast_pace_only` | Tuần tự không cache: chỉ giữ các lần chạy sát nhau, cùng nhịp với các lần có cache |
 | `slow_pace_only` | Tuần tự không cache của GitHub và GitLab: chỉ giữ 5 lần chạy cách nhau 55 phút, cùng kiểu giãn nhịp với các lần song song không cache |
+
+### Chia tổng thời gian thành từng phần
+
+`breakdown.csv` chia mỗi lần chạy tuần tự thành các phần không chồng nhau, cộng lại đúng bằng `total_seconds`. Trung vị của từng phần cộng lại có thể
+lệch vài giây so với trung vị của tổng.
+
+| Giá trị `component` | Ý nghĩa |
+|---|---|
+| `waiting_seconds` | Không có bước nào đang chạy |
+| `job_edge_seconds` | Mở và đóng job: phần của bước nằm ngoài mọi thao tác mà nền tảng ghi lại; GitLab gồm cả lúc mở và dừng container chạy script |
+| `preparation_seconds` | Khởi tạo môi trường và lấy mã nguồn |
+| `cache_seconds` | Khôi phục và lưu cache Maven |
+| `artifact_seconds` | Chuyển artifact giữa các bước |
+| `orchestration_seconds` | Tổng năm phần trên: phần điều phối |
+| `maven_seconds` | Bốn lệnh Maven, theo thời gian Maven tự báo |
+| `docker_seconds` | `docker-image` và `deploy`, trừ các phần điều phối: xóa cache Docker, đăng nhập, build, push, pull, chờ ứng dụng sẵn sàng |
+| `other_seconds` | Còn lại trong bốn bước Maven, chủ yếu là khởi động Maven Wrapper, tải bản Maven khi không có cache, dọn thư mục |
+| `work_seconds` | Tổng ba phần trên: phần việc |
+
+Ranh giới giữa các phần không hoàn toàn giống nhau ở ba nền tảng, nhưng sai khác nhỏ và không đổi thứ hạng của phần điều phối:
+
+- Jenkins: lúc mở job (khoảng 1 giây mỗi lần chạy) nằm trong `waiting_seconds`; các khe hở giữa hai thao tác nằm trong `job_edge_seconds`. Thao tác tính
+  khóa cache (khoảng 1,3 giây mỗi lần chạy có cache) nằm trong `other_seconds`.
+- GitHub: các step "Set up JDK 21" và "Post ..." (khoảng 2 tới 3 giây mỗi lần chạy) nằm trong `other_seconds` và `docker_seconds`.
+
+Bảng này đọc `benchmark/data/log_times.csv`. Tạo lại file đó từ dữ liệu gốc (thư mục `benchmark/data/raw/`, không đưa lên repo vì chứa log đầy đủ):
+
+```bash
+.venv/Scripts/python analyze.py --extract-logs
+```
 
 ### Hạn chế khi diễn giải
 

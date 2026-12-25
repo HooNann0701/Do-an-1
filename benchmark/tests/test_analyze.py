@@ -248,13 +248,120 @@ def test_vietnamese_number(value, digits, expected):
     assert analyze.vietnamese_number(value, digits) == expected
 
 
+MAVEN_LOG = "[INFO] Total time:  {} \n"
+
+
+def github_raw():
+    def job(name, steps):
+        return {"name": name, "conclusion": "success", "steps": [
+            {"name": step, "started_at": f"2026-12-24T00:00:{start:02}Z", "completed_at": f"2026-12-24T00:00:{end:02}Z"}
+            for step, start, end in steps]}
+
+    jobs = [job("build", [("Set up job", 2, 5), ("Compile", 5, 25), ("Complete job", 25, 25)]),
+            job("unit-test", [("Run tests", 0, 40)]),
+            job("static-analysis", [("Upload static analysis reports", 10, 13)]),
+            {"name": "static-analysis", "conclusion": "skipped", "steps": []},
+            job("package", [("Upload jar", 10, 16)]),
+            job("docker-image", [("Download jar", 3, 13), ("Push image", 13, 30)]),
+            job("deploy", [("Check health", 0, 9)])]
+    logs = {"build": "17.845 s", "unit-test": "01:02 min", "static-analysis": "33.2 s", "package": "20 s"}
+    return {"jobs": jobs, "logs": {name: MAVEN_LOG.format(time) for name, time in logs.items()}}
+
+
+def by_step(rows, column):
+    return {row["step"]: row[column] for row in rows}
+
+
+def test_read_log_times_of_github():
+    rows = analyze.read_log_times("github", github_raw())
+    maven = by_step(rows, "maven_seconds")
+    assert [maven[step] for step in analyze.MAVEN_STEPS] == [17.845, 62, 33.2, 20.0]
+    assert np.isnan(maven["deploy"])
+    assert by_step(rows, "artifact_seconds") == {
+        "build": 0, "unit-test": 0, "static-analysis": 3, "package": 6, "docker-image": 10, "deploy": 0}
+    assert by_step(rows, "measured_seconds")["build"] == 23
+
+
+def test_read_log_times_of_gitlab():
+    def line(second, stream, text):
+        return f"2026-12-24T00:00:{second:06.3f}Z {stream}O {text}\n"
+
+    def section(name, start, end):
+        return line(start, "00", f"section_start:{1000 + start}:{name}") + line(end, "00", f"section_end:{1000 + end}:{name}")
+
+    script = (line(12, "00", "section_start:1012:step_script") + line(12.2, "00", "Using docker image")
+              + line(12.5, "01", "$ ./mvnw") + line(28, "01", MAVEN_LOG.format("10.5 s").strip())
+              + line(30, "00", "section_end:1030:step_script"))
+    logs = {step: section("prepare_executor", 0, 1) + script for step in analyze.STEPS}
+    for step in analyze.DOCKER_STEPS:
+        logs[step] = logs[step].replace("Total time", "Push time")
+    logs["package"] += section("upload_artifacts_on_success", 30, 35)
+    logs["docker-image"] = section("download_artifacts", 2, 10) + logs["docker-image"]
+    rows = analyze.read_log_times("gitlab", {"jobs": [{"name": step} for step in analyze.STEPS], "logs": logs})
+    assert by_step(rows, "maven_seconds")["package"] == 10.5
+    assert by_step(rows, "artifact_seconds")["package"] == 5
+    assert by_step(rows, "artifact_seconds")["docker-image"] == 8
+    assert by_step(rows, "measured_seconds")["build"] == 30 - 0.5 - 2
+    assert by_step(rows, "measured_seconds")["package"] == 35 - 0.5 - 2
+
+
+def test_gitlab_container_time_needs_the_job_script():
+    with pytest.raises(analyze.AnalysisError, match="job script not found"):
+        analyze.gitlab_container_seconds("2026-12-24T00:00:00.000Z 00O section_start:1:step_script\n")
+
+
+def test_read_log_times_of_jenkins():
+    stages = [{"name": step, "stageFlowNodes": [{"name": "Shell Script", "durationMillis": 2500}]}
+              for step in analyze.STEPS]
+    stages[3]["stageFlowNodes"].append(
+        {"name": "Stash some files to be used later in the build", "durationMillis": 4700})
+    console = "".join(MAVEN_LOG.format(time) for time in ("1.0 s", "2.0 s", "3.0 s", "4.0 s"))
+    rows = analyze.read_log_times("jenkins", {"jobs": stages, "logs": {"console": console}})
+    assert by_step(rows, "maven_seconds")["package"] == 4
+    assert by_step(rows, "artifact_seconds")["package"] == 4.7
+    assert by_step(rows, "measured_seconds")["package"] == pytest.approx(7.2)
+
+
+def test_read_log_times_rejects_missing_maven_command():
+    raw = github_raw()
+    raw["logs"]["package"] = "BUILD FAILURE"
+    with pytest.raises(analyze.AnalysisError, match="six steps and four Maven commands"):
+        analyze.read_log_times("github", raw)
+
+
+def test_breakdown_adds_up_to_total_time():
+    valid = pd.DataFrame([{"platform": "github", "run_id": "1", "cache": True, "mode": "sequential",
+                           "waiting_seconds": 7.0, "total_seconds": 187.0}])
+    jobs = pd.DataFrame([{"platform": "github", "run_id": "1", "step": step, "duration_seconds": 30.0,
+                          "setup_seconds": 2.0, "checkout_seconds": 1.0,
+                          "cache_restore_seconds": 4.0 if step in analyze.MAVEN_STEPS else np.nan,
+                          "cache_save_seconds": np.nan} for step in analyze.STEPS])
+    log_times = pd.DataFrame([{"platform": "github", "run_id": "1", "step": step, "measured_seconds": 25.0,
+                               "maven_seconds": 15.0 if step in analyze.MAVEN_STEPS else np.nan,
+                               "artifact_seconds": 2.0 if step in ("package", "docker-image") else 0.0}
+                              for step in analyze.STEPS])
+    row = analyze.breakdown_runs(valid, jobs, log_times).iloc[0]
+    assert row["job_edge_seconds"] == 30
+    assert row["preparation_seconds"] == 18
+    assert row["cache_seconds"] == 16
+    assert row["maven_seconds"] == 60
+    assert row["artifact_seconds"] == 4
+    assert row["docker_seconds"] == 42
+    assert row["other_seconds"] == 10
+    assert row["orchestration_seconds"] + row["work_seconds"] == row["total_seconds"]
+    with pytest.raises(analyze.AnalysisError, match="does not cover every sequential run"):
+        analyze.breakdown_runs(valid, jobs, log_times.iloc[1:])
+    with pytest.raises(analyze.AnalysisError, match="do not add up"):
+        analyze.breakdown_runs(valid.assign(total_seconds=200.0), jobs, log_times)
+
+
 def test_real_data_gives_the_same_tables_twice(tmp_path):
     outputs = []
     for name in ("first", "second"):
         assert analyze.main(["--output", str(tmp_path / name), "--no-figures"]) == 0
         outputs.append({path.name: path.read_bytes() for path in sorted((tmp_path / name).glob("*.csv"))})
     assert outputs[0] == outputs[1]
-    assert len(outputs[0]) == 12
+    assert len(outputs[0]) == 13
 
 
 def test_missing_data_reports_an_error(tmp_path, capsys):

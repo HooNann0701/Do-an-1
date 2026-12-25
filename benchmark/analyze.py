@@ -1,5 +1,8 @@
 import argparse
+import gzip
 import itertools
+import json
+import re
 import sys
 import warnings
 from decimal import ROUND_HALF_UP, Decimal
@@ -58,6 +61,26 @@ OVERHEAD_COMPONENTS = (
     ("cache_restore_seconds", "Khôi phục cache"),
     ("cache_save_seconds", "Lưu cache"),
 )
+
+MAVEN_STEPS = ("build", "unit-test", "static-analysis", "package")
+DOCKER_STEPS = ("docker-image", "deploy")
+MAVEN_TOTAL_TIME = re.compile(r"Total time:\s+(?:(\d+):(\d+) min|([\d.]+) s\b)")
+GITLAB_SECTION = re.compile(r"section_(start|end):(\d+):(\w+)")
+GITLAB_LINE = re.compile(r"^(\S+Z) (\d\d)[OE]")
+ARTIFACT_OPERATIONS = {
+    "github": ("Upload static analysis reports", "Upload jar", "Download jar"),
+    "gitlab": ("upload_artifacts_on_success", "download_artifacts"),
+    "jenkins": ("Stash some files to be used later in the build", "Archive the artifacts",
+                "Restore files previously stashed"),
+}
+ORCHESTRATION_COMPONENTS = (
+    "waiting_seconds",
+    "job_edge_seconds",
+    "preparation_seconds",
+    "cache_seconds",
+    "artifact_seconds",
+)
+WORK_COMPONENTS = ("maven_seconds", "docker_seconds", "other_seconds")
 
 RESOURCE_COLUMNS = (
     "host_cpu_percent",
@@ -421,6 +444,133 @@ def overhead_table(valid, jobs):
     return pd.DataFrame(rows)
 
 
+def read_maven_seconds(text):
+    return [int(minutes) * 60 + int(seconds) if minutes else float(short)
+            for minutes, seconds, short in MAVEN_TOTAL_TIME.findall(text)]
+
+
+def github_operations(job):
+    times = [(step["name"], pd.Timestamp(step["started_at"]), pd.Timestamp(step["completed_at"]))
+             for step in job["steps"]]
+    operations = [(name, (end - start).total_seconds()) for name, start, end in times]
+    return operations, (times[-1][2] - times[0][1]).total_seconds()
+
+
+def gitlab_container_seconds(text):
+    opened = closed = first = last = None
+    for line in text.splitlines():
+        found = GITLAB_LINE.match(line)
+        if not found:
+            continue
+        time = pd.Timestamp(found.group(1))
+        if ":step_script" in line and "section_start:" in line:
+            opened = time
+        elif ":step_script" in line and "section_end:" in line:
+            closed = time
+        elif opened is not None and closed is None and found.group(2) != "00":
+            first = first or time
+            last = time
+    if closed is None or first is None:
+        raise AnalysisError("gitlab: job script not found in the log")
+    return ((first - opened) + (closed - last)).total_seconds()
+
+
+def gitlab_operations(text):
+    started, operations, marks = {}, [], []
+    for kind, seconds, section in GITLAB_SECTION.findall(text):
+        marks.append(int(seconds))
+        if kind == "start":
+            started[section] = int(seconds)
+        else:
+            operations.append((section, float(int(seconds) - started[section])))
+    return operations, max(marks) - min(marks) - gitlab_container_seconds(text)
+
+
+def jenkins_operations(stage):
+    operations = [(node["name"], node["durationMillis"] / 1000) for node in stage["stageFlowNodes"]]
+    return operations, sum(seconds for _, seconds in operations)
+
+
+def read_log_times(platform, raw):
+    logs = raw["logs"]
+    if platform == "github":
+        jobs = {job["name"]: github_operations(job) for job in raw["jobs"] if job["conclusion"] == "success"}
+    elif platform == "gitlab":
+        jobs = {job["name"]: gitlab_operations(logs[job["name"]]) for job in raw["jobs"]}
+    else:
+        jobs = {stage["name"]: jenkins_operations(stage) for stage in raw["jobs"]}
+    if platform == "jenkins":
+        maven = read_maven_seconds(logs["console"])
+    else:
+        maven = [seconds for step in MAVEN_STEPS for seconds in read_maven_seconds(logs[step])]
+    if set(jobs) != set(STEPS) or len(maven) != len(MAVEN_STEPS):
+        raise AnalysisError(f"{platform}: raw data does not hold six steps and four Maven commands")
+    maven = dict(zip(MAVEN_STEPS, maven))
+    rows = []
+    for step in STEPS:
+        operations, measured = jobs[step]
+        artifact = sum(seconds for name, seconds in operations if name in ARTIFACT_OPERATIONS[platform])
+        rows.append({"step": step, "maven_seconds": maven.get(step, np.nan), "artifact_seconds": artifact,
+                     "measured_seconds": measured})
+    return rows
+
+
+def extract_log_times(runs, data_dir=DATA_DIR):
+    rows = []
+    sequential = runs[(runs["status"] == "success") & (runs["mode"] == "sequential")]
+    for run in sequential.itertuples():
+        path = Path(data_dir) / "raw" / run.platform / f"{run.run_id}.json.gz"
+        if not path.exists():
+            raise AnalysisError(f"missing raw file: {path}")
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            raw = json.load(handle)
+        rows += [{"platform": run.platform, "run_id": run.run_id, **row} for row in read_log_times(run.platform, raw)]
+    return pd.DataFrame(rows)
+
+
+def load_log_times(data_dir=DATA_DIR):
+    path = Path(data_dir) / "log_times.csv"
+    if not path.exists():
+        raise AnalysisError(f"missing data file: {path}")
+    return pd.read_csv(path, dtype={"run_id": str})
+
+
+def breakdown_runs(valid, jobs, log_times):
+    keys = ["platform", "run_id"]
+    sequential = valid.loc[valid["mode"] == "sequential", keys + ["cache", "mode", "waiting_seconds", TOTAL]]
+    steps = jobs.merge(sequential[keys], on=keys, validate="many_to_one").merge(
+        log_times, on=keys + ["step"], validate="one_to_one")
+    if len(steps) != len(sequential) * len(STEPS):
+        raise AnalysisError("log_times.csv does not cover every sequential run")
+    steps["job_edge_seconds"] = steps["duration_seconds"] - steps["measured_seconds"]
+    steps["preparation_seconds"] = steps[["setup_seconds", "checkout_seconds"]].fillna(0).sum(axis=1)
+    steps["cache_seconds"] = steps[["cache_restore_seconds", "cache_save_seconds"]].fillna(0).sum(axis=1)
+    docker = steps["measured_seconds"] - steps["preparation_seconds"] - steps["artifact_seconds"]
+    steps["docker_seconds"] = docker.where(steps["step"].isin(DOCKER_STEPS), 0)
+    parts = ["job_edge_seconds", "preparation_seconds", "cache_seconds", "artifact_seconds", "maven_seconds",
+             "docker_seconds", "other_seconds"]
+    steps["other_seconds"] = steps["duration_seconds"] - steps[parts[:-1]].sum(axis=1)
+    sums = steps.groupby(keys, as_index=False)[parts].sum()
+    table = sequential.merge(sums, on=keys, validate="one_to_one")
+    table["orchestration_seconds"] = table[list(ORCHESTRATION_COMPONENTS)].sum(axis=1)
+    table["work_seconds"] = table[list(WORK_COMPONENTS)].sum(axis=1)
+    if not np.allclose(table["orchestration_seconds"] + table["work_seconds"], table[TOTAL], atol=0.01):
+        raise AnalysisError("the parts of a sequential run do not add up to its total time")
+    return table
+
+
+def breakdown_table(valid, jobs, log_times):
+    table = breakdown_runs(valid, jobs, log_times)
+    rows = []
+    for component in (*ORCHESTRATION_COMPONENTS, "orchestration_seconds", *WORK_COMPONENTS, "work_seconds"):
+        for cache in (False, True):
+            for platform in PLATFORMS:
+                values = pick(table, platform, cache, "sequential")[component]
+                rows.append({"component": component, "platform": platform, "cache": cache, "mode": "sequential",
+                             **describe(values)})
+    return pd.DataFrame(rows)
+
+
 def to_seconds(times):
     return (pd.DatetimeIndex(times) - pd.Timestamp("1970-01-01", tz="UTC")).total_seconds().to_numpy()
 
@@ -745,6 +895,7 @@ def analyze(data_dir=DATA_DIR):
         "sensitivity": sensitivity(valid),
         "pace_checks": pace_checks(valid),
         "overhead": overhead_table(valid, jobs),
+        "breakdown": breakdown_table(valid, jobs, load_log_times(data_dir)),
         "timeline": timeline_table(valid, jobs),
         "resources": resource_table(runs, valid, jobs, resources),
         "failures": failure_table(runs),
@@ -774,8 +925,12 @@ def main(arguments=None):
     parser.add_argument("--data", type=Path, default=DATA_DIR)
     parser.add_argument("--output", type=Path, default=RESULTS_DIR)
     parser.add_argument("--no-figures", action="store_true")
+    parser.add_argument("--extract-logs", action="store_true",
+                        help="rebuild log_times.csv from the raw platform responses before analyzing")
     options = parser.parse_args(arguments)
     try:
+        if options.extract_logs:
+            write_csv(extract_log_times(load_table("runs", options.data), options.data), options.data / "log_times.csv")
         result = analyze(options.data)
     except AnalysisError as error:
         print(f"ERROR: {error}", file=sys.stderr)

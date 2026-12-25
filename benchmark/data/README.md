@@ -8,6 +8,7 @@ Dữ liệu đo ba quy trình CI/CD tương đương trên GitHub Actions, GitLa
 | `runs_<platform>.csv` | Thời gian và trạng thái của từng lần chạy | một lần chạy pipeline |
 | `jobs_<platform>.csv` | Thời gian chi tiết của từng bước | một bước trong một lần chạy |
 | `resources_<platform>.csv` | CPU, RAM của máy và các nhóm container | một lần lấy mẫu, cách nhau 2 giây |
+| `log_times.csv` | Thời gian lệnh Maven và chuyển artifact, trích từ dữ liệu gốc của các lần chạy tuần tự | một bước trong một lần chạy |
 | `vm_equivalence.csv`, `lscpu_vm_*.txt` | Phép đo chứng minh ba máy ảo tương đương | một phép đo |
 
 Quy ước chung:
@@ -16,7 +17,8 @@ Quy ước chung:
 - Ô trống nghĩa là nền tảng không có hoặc không trả về số liệu đó, không phải bằng 0.
 - Mốc thời gian lấy từ API của nền tảng. GitHub chỉ trả tới giây, nên mỗi khoảng thời gian của GitHub có thể lệch tới 1 giây; GitLab và
   Jenkins trả tới mili giây.
-- File chỉ được ghi thêm, không sửa tay. Lần chạy hỏng vẫn được giữ lại.
+- File chỉ được ghi thêm, không sửa tay. Lần chạy hỏng vẫn được giữ lại. Riêng `log_times.csv` do `analyze.py --extract-logs` tạo lại từ thư mục
+  `raw/`.
 
 ## Quá trình thu thập
 
@@ -113,6 +115,21 @@ Các cột `platform`, `run_id`, `phase`, `cache`, `mode`, `run_index`, `attempt
   bốn cột này chỉ chính xác tới giây.
 - Log của Jenkins không tách được hai bước chạy song song, nên ở chế độ `parallel` ba cột cuối của `unit-test` và `static-analysis` để
   trống; tổng của cả lần chạy trong `runs_jenkins.csv` vẫn đúng.
+
+## `log_times.csv`
+
+Chỉ gồm các lần chạy tuần tự thành công của cả ba nền tảng: 129 lần, mỗi lần 6 bước, kể cả lần bỏ đi và warm-up. Ghép với `jobs_<platform>.csv` bằng
+`platform`, `run_id`, `step`; muốn ra cùng số với `results/breakdown.csv` thì chỉ giữ 120 lần tính vào kết quả.
+
+| Cột | Ý nghĩa |
+|---|---|
+| `platform`, `run_id`, `step` | Như trên |
+| `maven_seconds` | Thời gian do chính Maven báo ở dòng `Total time`; trống ở `docker-image` và `deploy`. Từ 1 phút trở lên Maven chỉ báo tới giây |
+| `artifact_seconds` | Thời gian tải lên, tải xuống artifact giữa các bước. Jenkins: `stash`, `unstash` và lưu báo cáo trên controller |
+| `measured_seconds` | Phần của bước mà nền tảng ghi rõ đang làm gì: từ step đầu tới step cuối của GitHub, từ section đầu tới section cuối của GitLab nhưng trừ lúc mở và dừng container chạy script, tổng các thao tác của Jenkins |
+
+- `duration_seconds` − `measured_seconds` là phần mở và đóng job nằm ngoài mọi thao tác được ghi lại.
+- Mốc của step GitHub và section GitLab chỉ chính xác tới giây. Lúc mở và dừng container GitLab lấy từ mốc của từng dòng log, chính xác tới mili giây.
 
 ## `resources_<platform>.csv`
 
