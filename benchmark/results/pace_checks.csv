@@ -1,0 +1,5 @@
+comparison,platform,cache,mode,n_first,n_second,median_first_seconds,median_second_seconds,difference_seconds,difference_ci_low_seconds,difference_ci_high_seconds,difference_percent,u_statistic,p_value,cliffs_delta,effect_magnitude,p_holm,significant
+back_to_back_vs_55_minutes,github,false,sequential,15,5,367.0,366.0,1.0,-10.0,5.0,0.272,41.5,0.7593,0.107,negligible,1,false
+55_minutes_vs_41_minutes,github,false,parallel,11,9,349.0,351.0,-2.0,-6.0,3.0,-0.573,42.5,0.62,-0.141,negligible,1,false
+back_to_back_vs_55_minutes,gitlab,false,sequential,15,5,339.187,354.65,-15.463,-25.957,-7.844,-4.559,2.0,0.000516,-0.947,large,0.002064,true
+55_minutes_vs_41_minutes,gitlab,false,parallel,10,10,329.227,333.066,-3.838,-7.628,-1.974,-1.166,19.0,0.02113,-0.62,large,0.0634,false

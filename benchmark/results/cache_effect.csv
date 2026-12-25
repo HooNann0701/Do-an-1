@@ -1,0 +1,13 @@
+metric,platform,mode,first,second,n_first,n_second,median_first_seconds,median_second_seconds,difference_seconds,difference_ci_low_seconds,difference_ci_high_seconds,difference_percent,u_statistic,p_value,cliffs_delta,effect_magnitude,p_holm,significant
+total_seconds,github,sequential,no_cache,cache,20,20,366.5,323.0,43.5,39.0,48.0,11.869,381.0,1.027e-06,0.905,large,2.054e-06,true
+total_seconds,gitlab,sequential,no_cache,cache,20,20,339.73,289.164,50.567,48.9,54.93,14.884,400.0,6.796e-08,1.0,large,4.077e-07,true
+total_seconds,jenkins,sequential,no_cache,cache,20,20,277.61,199.008,78.602,77.189,79.266,28.314,400.0,6.796e-08,1.0,large,4.077e-07,true
+total_seconds,github,parallel,no_cache,cache,20,20,350.5,304.0,46.5,43.0,50.5,13.267,380.0,1.167e-06,0.9,large,2.054e-06,true
+total_seconds,gitlab,parallel,no_cache,cache,20,20,330.684,278.59,52.093,49.302,56.134,15.753,400.0,6.796e-08,1.0,large,4.077e-07,true
+total_seconds,jenkins,parallel,no_cache,cache,20,20,272.856,200.335,72.521,70.03,75.59,26.578,400.0,6.796e-08,1.0,large,4.077e-07,true
+pipeline_formula_seconds,github,sequential,no_cache,cache,20,20,348.5,306.5,42.0,38.5,46.5,12.052,400.0,6.532e-08,1.0,large,3.919e-07,true
+pipeline_formula_seconds,gitlab,sequential,no_cache,cache,20,20,319.812,274.192,45.62,43.002,48.678,14.265,400.0,6.796e-08,1.0,large,3.919e-07,true
+pipeline_formula_seconds,jenkins,sequential,no_cache,cache,20,20,275.216,196.446,78.77,77.335,79.376,28.621,400.0,6.796e-08,1.0,large,3.919e-07,true
+pipeline_formula_seconds,github,parallel,no_cache,cache,20,20,450.0,391.0,59.0,53.0,65.5,13.111,381.0,1.017e-06,0.905,large,1.017e-06,true
+pipeline_formula_seconds,gitlab,parallel,no_cache,cache,20,20,418.995,364.99,54.005,50.567,57.378,12.889,400.0,6.796e-08,1.0,large,3.919e-07,true
+pipeline_formula_seconds,jenkins,parallel,no_cache,cache,20,20,364.92,272.594,92.327,87.438,96.496,25.3,400.0,6.796e-08,1.0,large,3.919e-07,true
