@@ -1,0 +1,13 @@
+metric,platform,cache,first,second,n_first,n_second,median_first_seconds,median_second_seconds,difference_seconds,difference_ci_low_seconds,difference_ci_high_seconds,difference_percent,u_statistic,p_value,cliffs_delta,effect_magnitude,p_holm,significant
+total_seconds,github,false,sequential,parallel,20,20,366.5,350.5,16.0,13.0,19.0,4.3656,383.0,7.77e-07,0.915,large,4.15e-06,true
+total_seconds,gitlab,false,sequential,parallel,20,20,339.7305,330.684,9.0465,6.169,13.491,2.6628,366.0,7.577e-06,0.83,large,2.273e-05,true
+total_seconds,jenkins,false,sequential,parallel,20,20,277.6095,272.8555,4.754,2.3925,7.0225,1.7125,331.0,0.0004155,0.655,large,0.000831,true
+total_seconds,github,true,sequential,parallel,20,20,323.0,304.0,19.0,14.5,24.5,5.8824,380.0,1.169e-06,0.9,large,4.678e-06,true
+total_seconds,gitlab,true,sequential,parallel,20,20,289.164,278.5905,10.5735,8.5783,13.4135,3.6566,384.0,6.917e-07,0.92,large,4.15e-06,true
+total_seconds,jenkins,true,sequential,parallel,20,20,199.0075,200.335,-1.3275,-2.4555,0.8275,-0.6671,170.0,0.4249,-0.15,small,0.4249,false
+pipeline_formula_seconds,github,false,sequential,parallel,20,20,348.5,450.0,-101.5,-104.0,-96.5,-29.1248,1.0,7.562e-08,-0.995,large,4.077e-07,true
+pipeline_formula_seconds,gitlab,false,sequential,parallel,20,20,319.812,418.995,-99.183,-102.513,-95.744,-31.0129,0.0,6.796e-08,-1.0,large,4.077e-07,true
+pipeline_formula_seconds,jenkins,false,sequential,parallel,20,20,275.2165,364.92,-89.7035,-92.802,-85.108,-32.5938,0.0,6.796e-08,-1.0,large,4.077e-07,true
+pipeline_formula_seconds,github,true,sequential,parallel,20,20,306.5,391.0,-84.5,-90.0,-78.0,-27.5693,3.5,1.107e-07,-0.9825,large,4.077e-07,true
+pipeline_formula_seconds,gitlab,true,sequential,parallel,20,20,274.192,364.9905,-90.7985,-93.896,-87.9095,-33.1149,0.0,6.796e-08,-1.0,large,4.077e-07,true
+pipeline_formula_seconds,jenkins,true,sequential,parallel,20,20,196.446,272.5935,-76.1475,-78.5992,-73.68,-38.7626,0.0,6.796e-08,-1.0,large,4.077e-07,true
