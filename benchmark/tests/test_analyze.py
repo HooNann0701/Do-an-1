@@ -241,7 +241,8 @@ def test_overhead_splits_waiting_time():
 
 
 @pytest.mark.parametrize("value, digits, expected", [
-    (366.5, 0, "367"), (350.5, 0, "351"), (1156.681, 0, "1.157"), (0.467, 1, "0,5"), (99.75, 1, "99,8"), (np.nan, 0, "–"),
+    (366.5, 0, "367"), (350.5, 0, "351"), (1156.681, 0, "1.157"), (0.467, 1, "0,5"), (99.75, 1, "99,8"), (18.4495, 1, "18,4"),
+    (2447.45, 1, "2.447,5"), (0.1 + 0.2, 1, "0,3"), (np.nan, 0, "–"),
 ])
 def test_vietnamese_number(value, digits, expected):
     assert analyze.vietnamese_number(value, digits) == expected

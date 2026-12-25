@@ -502,7 +502,7 @@ def timeline_table(valid, jobs):
 def vietnamese_number(value, digits=0):
     if pd.isna(value):
         return "–"
-    exact = Decimal(repr(round(float(value), 3))).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
+    exact = Decimal(repr(round(float(value), 6))).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
     return f"{exact:,f}".translate(str.maketrans({",": ".", ".": ","}))
 
 
@@ -722,7 +722,7 @@ def write_csv(table, path):
         if column in ("p_value", "p_holm", "p_holm_main", "p_holm_check"):
             rounded[column] = rounded[column].map(lambda value: "" if pd.isna(value) else f"{value:.4g}")
         else:
-            rounded[column] = rounded[column].round(3)
+            rounded[column] = rounded[column].round(4)
     rounded.to_csv(path, index=False, lineterminator="\n")
 
 
