@@ -1,0 +1,13 @@
+platform,run_id,phase,cache,mode,run_index,attempt,status,failed_step,created_at
+github,51429191648,1,false,sequential,17,1,failed,build,2026-12-23T20:19:36Z
+github,51429486432,1,false,sequential,17,2,failed,build,2026-12-23T20:21:06Z
+github,51430561701,1,false,sequential,17,3,failed,build,2026-12-23T20:26:41Z
+github,51433552303,1,false,sequential,17,4,failed,build,2026-12-23T20:42:17Z
+github,51440933992,2b,true,parallel,3,1,failed,unit-test,2026-12-23T21:21:12Z
+gitlab,3240747987,1,false,sequential,9,1,failed,deploy,2026-12-23T19:19:11Z
+gitlab,3240934172,1,false,sequential,17,1,failed,package,2026-12-23T20:14:34Z
+gitlab,3241027414,1,false,sequential,17,2,failed,build,2026-12-23T20:45:11Z
+jenkins,34,2a,false,parallel,1,1,failed,package,2026-12-23T20:14:53Z
+jenkins,35,2a,false,parallel,1,2,failed,build,2026-12-23T20:19:37Z
+jenkins,36,2a,false,parallel,1,3,failed,build,2026-12-23T20:24:58Z
+jenkins,37,2a,false,parallel,1,4,failed,build,2026-12-23T20:40:19Z

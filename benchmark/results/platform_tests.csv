@@ -1,0 +1,9 @@
+metric,cache,mode,n,h_statistic,p_value,epsilon_squared,p_holm,significant
+total_seconds,false,sequential,60,51.3167,7.19e-12,0.8698,1.608e-11,true
+total_seconds,false,parallel,60,50.1009,1.32e-11,0.8492,1.608e-11,true
+total_seconds,true,sequential,60,52.4721,4.035e-12,0.8894,1.608e-11,true
+total_seconds,true,parallel,60,52.4794,4.02e-12,0.8895,1.608e-11,true
+pipeline_formula_seconds,false,sequential,60,52.4838,4.011e-12,0.8896,1.605e-11,true
+pipeline_formula_seconds,false,parallel,60,45.2568,1.488e-10,0.7671,1.488e-10,true
+pipeline_formula_seconds,true,sequential,60,52.4751,4.029e-12,0.8894,1.605e-11,true
+pipeline_formula_seconds,true,parallel,60,49.9867,1.398e-11,0.8472,2.796e-11,true

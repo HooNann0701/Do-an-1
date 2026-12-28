@@ -1,0 +1,315 @@
+{
+ "run": {
+  "number": 6,
+  "result": "SUCCESS",
+  "building": false,
+  "timestamp": 1798037033352,
+  "duration": 197832,
+  "description": "ci-pipeline cache=true mode=parallel ref=refs/heads/gitlabJenkinsPipeline",
+  "actions": [
+   {},
+   {},
+   {
+    "lastBuiltRevision": {
+     "SHA1": "449afce3c15520693afebb9d82d826b3f79afd0b"
+    }
+   },
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ]
+ },
+ "jobs": [
+  {
+   "id": "4",
+   "name": "build",
+   "status": "SUCCESS",
+   "startTimeMillis": 1798037034452,
+   "durationMillis": 21080,
+   "stageFlowNodes": [
+    {
+     "name": "Recursively delete the current directory from the workspace",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037034631,
+     "durationMillis": 71
+    },
+    {
+     "name": "Check out from version control",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037034702,
+     "durationMillis": 798
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037035500,
+     "durationMillis": 328
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037035875,
+     "durationMillis": 19452
+    }
+   ]
+  },
+  {
+   "id": "28",
+   "name": "unit-test",
+   "status": "SUCCESS",
+   "startTimeMillis": 1798037055651,
+   "durationMillis": 100815,
+   "stageFlowNodes": [
+    {
+     "name": "Recursively delete the current directory from the workspace",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037055984,
+     "durationMillis": 109
+    },
+    {
+     "name": "Check out from version control",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037056093,
+     "durationMillis": 1295
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037057388,
+     "durationMillis": 357
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037057795,
+     "durationMillis": 98468
+    }
+   ]
+  },
+  {
+   "id": "30",
+   "name": "static-analysis",
+   "status": "SUCCESS",
+   "startTimeMillis": 1798037055692,
+   "durationMillis": 76123,
+   "stageFlowNodes": [
+    {
+     "name": "Recursively delete the current directory from the workspace",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037056007,
+     "durationMillis": 147
+    },
+    {
+     "name": "Check out from version control",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037056154,
+     "durationMillis": 1340
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037057494,
+     "durationMillis": 400
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037057958,
+     "durationMillis": 73372
+    },
+    {
+     "name": "Archive the artifacts",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037131330,
+     "durationMillis": 147
+    }
+   ]
+  },
+  {
+   "id": "72",
+   "name": "package",
+   "status": "SUCCESS",
+   "startTimeMillis": 1798037156582,
+   "durationMillis": 29679,
+   "stageFlowNodes": [
+    {
+     "name": "Recursively delete the current directory from the workspace",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037156765,
+     "durationMillis": 63
+    },
+    {
+     "name": "Check out from version control",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037156828,
+     "durationMillis": 713
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037157541,
+     "durationMillis": 318
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037157906,
+     "durationMillis": 23100
+    },
+    {
+     "name": "Stash some files to be used later in the build",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037181006,
+     "durationMillis": 5048
+    }
+   ]
+  },
+  {
+   "id": "93",
+   "name": "docker-image",
+   "status": "SUCCESS",
+   "startTimeMillis": 1798037186310,
+   "durationMillis": 24372,
+   "stageFlowNodes": [
+    {
+     "name": "Recursively delete the current directory from the workspace",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037186482,
+     "durationMillis": 83
+    },
+    {
+     "name": "Check out from version control",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037186565,
+     "durationMillis": 963
+    },
+    {
+     "name": "Restore files previously stashed",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037187528,
+     "durationMillis": 1695
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037189355,
+     "durationMillis": 1683
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037191038,
+     "durationMillis": 8957
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037199995,
+     "durationMillis": 10115
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037210110,
+     "durationMillis": 297
+    }
+   ]
+  },
+  {
+   "id": "120",
+   "name": "deploy",
+   "status": "SUCCESS",
+   "startTimeMillis": 1798037210735,
+   "durationMillis": 20401,
+   "stageFlowNodes": [
+    {
+     "name": "Recursively delete the current directory from the workspace",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037210916,
+     "durationMillis": 59
+    },
+    {
+     "name": "Check out from version control",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037210975,
+     "durationMillis": 816
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037211920,
+     "durationMillis": 1685
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037213605,
+     "durationMillis": 2197
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037215802,
+     "durationMillis": 1771
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037217573,
+     "durationMillis": 12975
+    },
+    {
+     "name": "Shell Script",
+     "execNode": "",
+     "status": "SUCCESS",
+     "startTimeMillis": 1798037230548,
+     "durationMillis": 308
+    }
+   ]
+  }
+ ],
+ "logs": {
+  "console": "[Pipeline] stage\n[Pipeline] { (build)\n[Pipeline] parallel\n[Pipeline] { (Branch: unit-test)\n[Pipeline] { (Branch: static-analysis)\n[Pipeline] stage\n[Pipeline] { (unit-test)\n[Pipeline] stage\n[Pipeline] { (static-analysis)\n[Pipeline] stage\n[Pipeline] { (package)\n[Pipeline] stage\n[Pipeline] { (docker-image)\n[Pipeline] stage\n[Pipeline] { (deploy)\n"
+ },
+ "in_queue_since": null
+}

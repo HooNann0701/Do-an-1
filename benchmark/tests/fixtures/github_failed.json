@@ -1,0 +1,148 @@
+{
+ "run": {
+  "id": 50840851609,
+  "display_title": "ci-pipeline cache=false mode=sequential trigger=push",
+  "head_branch": "dev",
+  "head_sha": "977301c074bdef44aee977819a3b9be8870f84d1",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-21T16:01:33Z",
+  "run_started_at": "2026-12-21T16:01:33Z",
+  "updated_at": "2026-12-21T16:01:47Z"
+ },
+ "jobs": [
+  {
+   "id": 156912314888,
+   "name": "build",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-21T16:01:34Z",
+   "started_at": "2026-12-21T16:01:36Z",
+   "completed_at": "2026-12-21T16:01:46Z",
+   "runner_name": "GitHub Actions 1000000091",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:37Z",
+     "completed_at": "2026-12-21T16:01:39Z"
+    },
+    {
+     "name": "Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:39Z",
+     "completed_at": "2026-12-21T16:01:43Z"
+    },
+    {
+     "name": "Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:43Z",
+     "completed_at": "2026-12-21T16:01:43Z"
+    },
+    {
+     "name": "Prepare Maven home",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:43Z",
+     "completed_at": "2026-12-21T16:01:44Z"
+    },
+    {
+     "name": "Restore Maven cache",
+     "conclusion": "skipped",
+     "started_at": "2026-12-21T16:01:44Z",
+     "completed_at": "2026-12-21T16:01:44Z"
+    },
+    {
+     "name": "Compile",
+     "conclusion": "failure",
+     "started_at": "2026-12-21T16:01:44Z",
+     "completed_at": "2026-12-21T16:01:44Z"
+    },
+    {
+     "name": "Post Set up JDK 21",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:44Z",
+     "completed_at": "2026-12-21T16:01:44Z"
+    },
+    {
+     "name": "Post Checkout",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:44Z",
+     "completed_at": "2026-12-21T16:01:44Z"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success",
+     "started_at": "2026-12-21T16:01:44Z",
+     "completed_at": "2026-12-21T16:01:44Z"
+    }
+   ]
+  },
+  {
+   "id": 156912468916,
+   "name": "static-analysis",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-21T16:01:47Z",
+   "started_at": "2026-12-21T16:01:47Z",
+   "completed_at": "2026-12-21T16:01:46Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 156912469773,
+   "name": "unit-test",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-21T16:01:47Z",
+   "started_at": "2026-12-21T16:01:47Z",
+   "completed_at": "2026-12-21T16:01:46Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 156912470340,
+   "name": "static-analysis",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-21T16:01:47Z",
+   "started_at": "2026-12-21T16:01:47Z",
+   "completed_at": "2026-12-21T16:01:46Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 156912472294,
+   "name": "package",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-21T16:01:47Z",
+   "started_at": "2026-12-21T16:01:47Z",
+   "completed_at": "2026-12-21T16:01:46Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 156912473329,
+   "name": "docker-image",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-21T16:01:47Z",
+   "started_at": "2026-12-21T16:01:47Z",
+   "completed_at": "2026-12-21T16:01:47Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 156912473699,
+   "name": "deploy",
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-12-21T16:01:47Z",
+   "started_at": "2026-12-21T16:01:47Z",
+   "completed_at": "2026-12-21T16:01:47Z",
+   "runner_name": null,
+   "steps": []
+  }
+ ],
+ "logs": {}
+}

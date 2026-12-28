@@ -1,0 +1,93 @@
+{
+ "run": {
+  "id": 51380105179,
+  "display_title": "ci-pipeline cache=false mode=parallel trigger=workflow_dispatch",
+  "head_branch": "experiment-v1",
+  "head_sha": "69f801ce3feb3b2ef02c05e61ff154e1bb82199a",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created_at": "2026-12-23T16:20:03Z",
+  "run_started_at": "2026-12-23T16:20:03Z",
+  "updated_at": "2026-12-23T16:22:34Z"
+ },
+ "jobs": [
+  {
+   "id": 158747360269,
+   "name": "build",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:20:06Z",
+   "started_at": "2026-12-23T16:20:06Z",
+   "completed_at": "2026-12-23T16:22:33Z",
+   "runner_name": "",
+   "steps": []
+  },
+  {
+   "id": 158749234408,
+   "name": "unit-test",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:22:33Z",
+   "started_at": "2026-12-23T16:22:33Z",
+   "completed_at": "2026-12-23T16:22:33Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 158749235718,
+   "name": "static-analysis",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:22:33Z",
+   "started_at": "2026-12-23T16:22:33Z",
+   "completed_at": "2026-12-23T16:22:33Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 158749238399,
+   "name": "static-analysis",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:22:34Z",
+   "started_at": "2026-12-23T16:22:34Z",
+   "completed_at": "2026-12-23T16:22:33Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 158749240878,
+   "name": "package",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:22:34Z",
+   "started_at": "2026-12-23T16:22:34Z",
+   "completed_at": "2026-12-23T16:22:33Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 158749244495,
+   "name": "docker-image",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:22:34Z",
+   "started_at": "2026-12-23T16:22:34Z",
+   "completed_at": "2026-12-23T16:22:34Z",
+   "runner_name": null,
+   "steps": []
+  },
+  {
+   "id": 158749246926,
+   "name": "deploy",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-23T16:22:34Z",
+   "started_at": "2026-12-23T16:22:34Z",
+   "completed_at": "2026-12-23T16:22:34Z",
+   "runner_name": null,
+   "steps": []
+  }
+ ],
+ "logs": {}
+}

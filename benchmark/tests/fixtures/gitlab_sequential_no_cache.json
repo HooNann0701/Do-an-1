@@ -1,0 +1,102 @@
+{
+ "run": {
+  "id": 3239913465,
+  "sha": "69f801ce3feb3b2ef02c05e61ff154e1bb82199a",
+  "ref": "experiment-v1",
+  "status": "success",
+  "created_at": "2026-12-23T16:11:01.845Z",
+  "started_at": "2026-12-23T16:11:04.895Z",
+  "finished_at": "2026-12-23T16:17:02.444Z",
+  "duration": 328,
+  "queued_duration": 3,
+  "name": "ci-pipeline cache=false mode=sequential trigger=api"
+ },
+ "jobs": [
+  {
+   "id": 19264210583,
+   "name": "deploy",
+   "status": "success",
+   "created_at": "2026-12-23T16:11:02.096Z",
+   "started_at": "2026-12-23T16:16:27.531Z",
+   "finished_at": "2026-12-23T16:17:00.862Z",
+   "duration": 33.330669,
+   "queued_duration": 2.97524,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19264210582,
+   "name": "docker-image",
+   "status": "success",
+   "created_at": "2026-12-23T16:11:02.096Z",
+   "started_at": "2026-12-23T16:15:18.725Z",
+   "finished_at": "2026-12-23T16:16:16.219Z",
+   "duration": 57.493727,
+   "queued_duration": 2.015253,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19264210581,
+   "name": "package",
+   "status": "success",
+   "created_at": "2026-12-23T16:11:02.096Z",
+   "started_at": "2026-12-23T16:14:22.849Z",
+   "finished_at": "2026-12-23T16:15:14.227Z",
+   "duration": 51.377757,
+   "queued_duration": 1.471422,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19264210580,
+   "name": "static-analysis",
+   "status": "success",
+   "created_at": "2026-12-23T16:11:02.096Z",
+   "started_at": "2026-12-23T16:13:20.224Z",
+   "finished_at": "2026-12-23T16:14:19.462Z",
+   "duration": 59.237876,
+   "queued_duration": 2.136815,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19264210579,
+   "name": "unit-test",
+   "status": "success",
+   "created_at": "2026-12-23T16:11:02.096Z",
+   "started_at": "2026-12-23T16:11:53.063Z",
+   "finished_at": "2026-12-23T16:13:16.542Z",
+   "duration": 83.479595,
+   "queued_duration": 3.403889,
+   "runner": {
+    "description": ""
+   }
+  },
+  {
+   "id": 19264210578,
+   "name": "build",
+   "status": "success",
+   "created_at": "2026-12-23T16:11:02.096Z",
+   "started_at": "2026-12-23T16:11:04.760Z",
+   "finished_at": "2026-12-23T16:11:48.107Z",
+   "duration": 43.347086,
+   "queued_duration": 2.205445,
+   "runner": {
+    "description": ""
+   }
+  }
+ ],
+ "logs": {
+  "deploy": "2026-12-23T16:16:29.163700Z 00O section_start:1798042589:prepare_executor\n2026-12-23T16:16:30.062936Z 00O section_end:1798042590:prepare_executor\n2026-12-23T16:16:30.063142Z 00O+section_start:1798042590:prepare_script\n2026-12-23T16:16:30.661211Z 00O section_end:1798042590:prepare_script\n2026-12-23T16:16:30.661779Z 00O+section_start:1798042590:get_sources\n2026-12-23T16:16:32.959640Z 00O section_end:1798042592:get_sources\n2026-12-23T16:16:32.960995Z 00O+section_start:1798042592:step_script\n2026-12-23T16:16:35.737897Z 01O clean-docker before-deploy took 1183 ms\n2026-12-23T16:16:59.208844Z 00O section_end:1798042619:step_script\n2026-12-23T16:16:59.209348Z 00O+section_start:1798042619:after_script\n2026-12-23T16:16:59.522941Z 00O section_end:1798042619:after_script\n2026-12-23T16:16:59.525406Z 00O+section_start:1798042619:cleanup_file_variables\n2026-12-23T16:16:59.855878Z 00O section_end:1798042619:cleanup_file_variables\n",
+  "docker-image": "2026-12-23T16:15:20.419377Z 00O section_start:1798042520:prepare_executor\n2026-12-23T16:15:21.351039Z 00O section_end:1798042521:prepare_executor\n2026-12-23T16:15:21.351254Z 00O+section_start:1798042521:prepare_script\n2026-12-23T16:15:21.914128Z 00O section_end:1798042521:prepare_script\n2026-12-23T16:15:21.915012Z 00O+section_start:1798042521:get_sources\n2026-12-23T16:15:23.806069Z 00O section_end:1798042523:get_sources\n2026-12-23T16:15:23.807668Z 00O+section_start:1798042523:download_artifacts\n2026-12-23T16:15:33.452274Z 00O section_end:1798042533:download_artifacts\n2026-12-23T16:15:33.452754Z 00O+section_start:1798042533:step_script\n2026-12-23T16:15:38.650496Z 01O clean-docker before-build took 3333 ms\n2026-12-23T16:16:14.509663Z 00O section_end:1798042574:step_script\n2026-12-23T16:16:14.510109Z 00O+section_start:1798042574:after_script\n2026-12-23T16:16:14.844065Z 00O section_end:1798042574:after_script\n2026-12-23T16:16:14.845200Z 00O+section_start:1798042574:cleanup_file_variables\n2026-12-23T16:16:15.156451Z 00O section_end:1798042575:cleanup_file_variables\n",
+  "package": "2026-12-23T16:14:24.574051Z 00O section_start:1798042464:prepare_executor\n2026-12-23T16:14:25.400617Z 00O section_end:1798042465:prepare_executor\n2026-12-23T16:14:25.401011Z 00O+section_start:1798042465:prepare_script\n2026-12-23T16:14:25.959975Z 00O section_end:1798042465:prepare_script\n2026-12-23T16:14:25.960633Z 00O+section_start:1798042465:get_sources\n2026-12-23T16:14:28.500895Z 00O section_end:1798042468:get_sources\n2026-12-23T16:14:28.502496Z 00O+section_start:1798042468:step_script\n2026-12-23T16:14:32.402750Z 01O [INFO] Downloaded from central: example.pom (14 kB at 438 kB/s)\n2026-12-23T16:14:32.445666Z 01O [INFO] Downloaded from central: example.pom (142 kB at 4.6 MB/s)\n2026-12-23T16:14:32.563605Z 01O [INFO] Downloaded from central: example.pom (2.7 kB at 58 kB/s)\n2026-12-23T16:15:06.546451Z 00O section_end:1798042506:step_script\n2026-12-23T16:15:06.547603Z 00O+section_start:1798042506:upload_artifacts_on_success\n2026-12-23T16:15:11.808104Z 00O section_end:1798042511:upload_artifacts_on_success\n2026-12-23T16:15:11.808501Z 00O+section_start:1798042511:cleanup_file_variables\n2026-12-23T16:15:12.152620Z 00O section_end:1798042512:cleanup_file_variables\n",
+  "static-analysis": "2026-12-23T16:13:21.355879Z 00O section_start:1798042401:prepare_executor\n2026-12-23T16:13:22.244282Z 00O section_end:1798042402:prepare_executor\n2026-12-23T16:13:22.244509Z 00O+section_start:1798042402:prepare_script\n2026-12-23T16:13:22.808333Z 00O section_end:1798042402:prepare_script\n2026-12-23T16:13:22.808892Z 00O+section_start:1798042402:get_sources\n2026-12-23T16:13:24.646129Z 00O section_end:1798042404:get_sources\n2026-12-23T16:13:24.647718Z 00O+section_start:1798042404:step_script\n2026-12-23T16:13:28.451631Z 01O [INFO] Downloaded from central: example.pom (14 kB at 557 kB/s)\n2026-12-23T16:13:28.498016Z 01O [INFO] Downloaded from central: example.pom (142 kB at 4.4 MB/s)\n2026-12-23T16:13:28.611797Z 01O [INFO] Downloaded from central: example.pom (2.7 kB at 131 kB/s)\n2026-12-23T16:14:12.801288Z 00O section_end:1798042452:step_script\n2026-12-23T16:14:12.802421Z 00O+section_start:1798042452:upload_artifacts_on_success\n2026-12-23T16:14:17.312781Z 00O section_end:1798042457:upload_artifacts_on_success\n2026-12-23T16:14:17.313210Z 00O+section_start:1798042457:cleanup_file_variables\n2026-12-23T16:14:17.649646Z 00O section_end:1798042457:cleanup_file_variables\n",
+  "unit-test": "2026-12-23T16:11:54.331007Z 00O section_start:1798042314:prepare_executor\n2026-12-23T16:11:55.195227Z 00O section_end:1798042315:prepare_executor\n2026-12-23T16:11:55.195471Z 00O+section_start:1798042315:prepare_script\n2026-12-23T16:11:55.753913Z 00O section_end:1798042315:prepare_script\n2026-12-23T16:11:55.754532Z 00O+section_start:1798042315:get_sources\n2026-12-23T16:11:58.252245Z 00O section_end:1798042318:get_sources\n2026-12-23T16:11:58.253590Z 00O+section_start:1798042318:step_script\n2026-12-23T16:12:01.992687Z 01O [INFO] Downloaded from central: example.pom (14 kB at 517 kB/s)\n2026-12-23T16:12:02.041675Z 01O [INFO] Downloaded from central: example.pom (142 kB at 4.7 MB/s)\n2026-12-23T16:12:02.151668Z 01O [INFO] Downloaded from central: example.pom (2.7 kB at 137 kB/s)\n2026-12-23T16:13:10.502701Z 00O section_end:1798042390:step_script\n2026-12-23T16:13:10.503967Z 00O+section_start:1798042390:cleanup_file_variables\n2026-12-23T16:13:10.839996Z 00O section_end:1798042390:cleanup_file_variables\n",
+  "build": "2026-12-23T16:11:05.374641Z 00O section_start:1798042265:prepare_executor\n2026-12-23T16:11:06.855332Z 00O section_end:1798042266:prepare_executor\n2026-12-23T16:11:06.855579Z 00O+section_start:1798042266:prepare_script\n2026-12-23T16:11:07.454830Z 00O section_end:1798042267:prepare_script\n2026-12-23T16:11:07.455537Z 00O+section_start:1798042267:get_sources\n2026-12-23T16:11:10.456527Z 00O section_end:1798042270:get_sources\n2026-12-23T16:11:10.458353Z 00O+section_start:1798042270:step_script\n2026-12-23T16:11:15.950834Z 01O [INFO] Downloaded from central: example.pom (14 kB at 188 kB/s)\n2026-12-23T16:11:16.008706Z 01O [INFO] Downloaded from central: example.pom (142 kB at 3.6 MB/s)\n2026-12-23T16:11:16.108194Z 01O [INFO] Downloaded from central: example.pom (2.7 kB at 95 kB/s)\n2026-12-23T16:11:45.760011Z 00O section_end:1798042305:step_script\n2026-12-23T16:11:45.763273Z 00O+section_start:1798042305:cleanup_file_variables\n2026-12-23T16:11:46.100907Z 00O section_end:1798042306:cleanup_file_variables\n"
+ }
+}
